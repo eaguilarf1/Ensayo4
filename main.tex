@@ -1,0 +1,165 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{Orquestación y servicios en la nube}
+\author{EDWARD ALEXANDER AGUILAR FLORES}
+\date{August 2025}
+
+% Paquetes básicos
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{times}
+\geometry{a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=3cm}
+
+\pretolerance=10000
+
+\begin{document}
+
+
+% TÍTULO 
+\begin{center}
+\setlength{\baselineskip}{14pt} 
+\textbf{\uppercase{ORQUESTACIÓN Y SERVICIOS EN LA NUBE}} \\[0.3ex]
+\textit{E. A. Aguilar Flores} \\[0.3ex]
+7690-21-7651\textit{ Universidad Mariano Gálvez \\[0.3ex]
+Seminario de tecnologías de información} \\[0.3ex]
+eaguilarf1@miumg.edu.gt \\ 
+\end{center}
+
+
+% RESUMEN
+\section*{Resumen}
+El presente ensayo tiene como objetivo analizar de forma crítica los elementos importantes que sustentan la implementación de aplicaciones modernas en la nube: la orquestación de servidores, Kubernetes, la arquitectura de microservicios, OAuth 2.0 y la metodología 12-Factor Application. Para lograrlo, se revisan conceptos clave y se establecen las conexiones entre ellos, evaluando sus beneficios, limitaciones y la forma en que se complementan en entornos reales.
+
+Durante el desarrollo de este ensayo, se identificó que la orquestación constituye la base para gestionar infraestructuras complejas, mientras que Kubernetes se consolida como el estándar para la administración de contenedores. Asimismo, los microservicios ofrecen modularidad y escalabilidad, aunque plantean nuevos retos en comunicación y seguridad, siendo en este punto donde OAuth 2.0 aporta un mecanismo confiable de autorización. Finalmente, la metodología 12-Factor App se reafirmó como guía esencial para la construcción de aplicaciones cloud-native.
+
+Los resultados de este trabajo nos ayudan a saber que la integración de estas tecnologías no solo responde a las exigencias actuales de escalabilidad y seguridad, sino que también ofrece un marco integral que favorece la innovación y la sostenibilidad de proyectos de software.
+
+
+% PALABRAS CLAVE
+\section*{Palabras claves:} Orquestación, Kubernetes, microservicios, OAuth2.0, 12-Factor, contenedores, escalabilidad, resiliencia, autorización, autenticación, nube, DevOps, aplicaciones, arquitectura, seguridad
+
+
+
+% DESARROLLO DEL TEMA
+\section*{Desarrollo del tema}
+
+\subsection*{Orquestación de servidores}
+\textbf{}
+La orquestación de servidores es el proceso de coordinar, automatizar y gestionar la ejecución de múltiples tareas en un entorno de TI. A diferencia de la simple automatización, que se limita a ejecutar acciones individuales, la orquestación busca integrar y relacionar estas tareas en flujos de trabajo coherentes. Con ello, se logra que sistemas complejos funcionen de manera sincronizada y eficiente.
+
+\textbf{}
+
+\textbf{}
+En la práctica, la orquestación permite desplegar aplicaciones, configurar recursos, monitorear servicios y responder a fallos sin intervención manual constante. Esto es esencial en organizaciones que trabajan con arquitecturas distribuidas y múltiples servidores, donde realizar estas operaciones manualmente sería lento, costoso y propenso a errores.
+
+\textbf{}
+
+\textbf{}
+Los principales beneficios de la orquestación incluyen la reducción de riesgos operativos, la escalabilidad automática frente a picos de demanda, la estandarización de procesos y la mejora de la continuidad del negocio. Además, posibilita que equipos de desarrollo y operaciones trabajen de manera más ágil, enfocándose en la innovación en lugar de en tareas repetitivas.
+\textbf{}
+
+\subsection*{Kubernetes}
+
+\textbf{}  
+Kubernetes es la plataforma de orquestación de contenedores más utilizada en la industria y se ha consolidado como el estándar de facto para la gestión de aplicaciones en entornos cloud-native. Su origen se remonta a Google, que lo liberó como proyecto de código abierto en 2014; actualmente es administrado por la Cloud Native Computing Foundation.
+
+\textbf{}
+
+\textbf{}
+Entre sus funcionalidades destacan el escalado automático según la carga, el balanceo de tráfico entre servicios, la recuperación ante fallos, las actualizaciones continuas sin interrupciones y la integración con herramientas de monitoreo y seguridad. Estas características han permitido que Kubernetes sea adoptado por organizaciones de todos los tamaños, desde startups hasta corporaciones globales.
+
+\textbf{}
+
+\textbf{}  
+En la práctica, Kubernetes es más que una herramienta de administración de contenedores: constituye un ecosistema que impulsa la innovación, promueve la portabilidad entre nubes públicas y privadas, y se convierte en un habilitador clave de arquitecturas modernas basadas en microservicios.
+\textbf{}
+
+\subsection*{Microservicios}
+
+\textbf{}
+La arquitectura de microservicios representa un cambio de paradigma frente al modelo monolítico tradicional. En lugar de desarrollar una aplicación como un único bloque de código con todas sus funcionalidades integradas, los microservicios proponen dividir el sistema en componentes pequeños, independientes y especializados. Cada microservicio cumple un rol específico y se comunica con los demás a través de APIs ligeras, usualmente mediante REST o gRPC.
+
+\textbf{}
+
+\textbf{}  
+Entre sus principales ventajas se encuentra la escalabilidad independiente: cada servicio puede crecer o disminuir de acuerdo con la demanda, sin afectar al resto de la aplicación. Esto permite aprovechar de mejor manera los recursos y facilita la adaptación a picos de carga. Asimismo, los microservicios promueven la resiliencia, ya que un fallo en un componente no compromete necesariamente el funcionamiento de todo el sistema.
+
+\textbf{}
+
+\textbf{}  
+Sin embargo, no todo son beneficios. La comunicación entre servicios puede convertirse en un reto, especialmente en términos de latencia y consistencia de datos. Además, la seguridad y el monitoreo requieren estrategias avanzadas, pues ahora existen múltiples puntos de interacción en lugar de un único sistema. Pese a estos desafíos, los microservicios se han consolidado como un modelo dominante en entornos modernos, especialmente cuando se combinan con Kubernetes y metodologías cloud-native.
+
+\textbf{}
+
+\subsection*{OAuth 2.0}
+
+\textbf{}
+En un mundo donde las aplicaciones deben comunicarse constantemente con servicios externos, la seguridad en la autenticación y autorización se vuelve un aspecto crítico. OAuth 2.0 es un marco de autorización que se ha convertido en el estándar de la industria para delegar accesos de forma segura.
+
+\textbf{}
+
+\textbf{}
+El beneficio principal de OAuth 2.0 es permitir que una aplicación acceda a recursos protegidos en nombre de un usuario sin necesidad de compartir sus credenciales. Esto se logra a través del uso de tokens, que actúan como llaves temporales con un alcance y duración específicos. Gracias a este mecanismo, un usuario puede, por ejemplo, otorgar permiso a una aplicación de terceros para acceder a sus fotos en Google sin necesidad de entregar su contraseña de Gmail.
+
+\textbf{}
+
+\textbf{}
+Más allá de la autorización, OAuth 2.0 también fortalece la seguridad de los sistemas distribuidos y los microservicios, donde cada servicio puede validar tokens antes de otorgar acceso a recursos internos. Esto se complementa con protocolos adicionales como OpenID Connect, que añade una capa de autenticación sobre el marco de autorización. En resumen, OAuth 2.0 permite construir sistemas más seguros, escalables y confiables, siendo una pieza esencial en el ecosistema de aplicaciones modernas en la nube.
+\textbf{}
+
+\subsection*{12-Factor Application}
+
+\textbf{}
+La metodología 12-Factor Application fue propuesta por desarrolladores de Heroku en 2011 con el fin de establecer buenas prácticas para el desarrollo de aplicaciones modernas, portables y diseñadas para ejecutarse en la nube. Este enfoque define doce principios que abarcan desde la gestión del código hasta la forma en que se despliegan y escalan los sistemas.
+
+\textbf{}
+
+\textbf{}
+La importancia de este modelo radica en que establece un estándar de calidad y sostenibilidad para las aplicaciones cloud-native. Siguiendo estos principios, los desarrolladores garantizan que sus aplicaciones puedan ejecutarse en distintos entornos de nube sin fricciones, aprovechando al máximo las ventajas de plataformas como Kubernetes.
+
+\textbf{}
+
+\textbf{}
+En conjunto con la arquitectura de microservicios, OAuth 2.0 para seguridad y la orquestación de servidores, la 12-Factor Application proporciona una guía clara y probada para crear soluciones tecnológicas alineadas con las necesidades actuales de escalabilidad, confiabilidad y mantenimiento continuo.
+\textbf{}
+
+% OBSERVACIONES Y COMENTARIOS
+\section*{Observaciones y comentarios}
+El análisis realizado evidencia cómo la orquestación, Kubernetes, los microservicios, OAuth 2.0 y la metodología 12-Factor Application no son conceptos aislados, sino temas que se complementan en un mismo ecosistema. Al integrarse, facilitan la construcción de aplicaciones más seguras, escalables y alineadas a los retos actuales de la industria. Es importante mencionar que, aunque estas tecnologías ofrecen ventajas significativas, también demandan una curva de aprendizaje considerable y una correcta planificación para aprovechar todo su potencial en escenarios reales.
+
+
+% CONCLUSIONES
+\section*{Conclusiones}
+\textbf{}
+El trabajar este ensayo permitió constatar que la orquestación de servidores, junto con Kubernetes, representan la base tecnológica para gestionar infraestructuras modernas de manera eficiente y escalable. Asimismo, la arquitectura de microservicios aporta modularidad y resiliencia, lo que facilita el despliegue de aplicaciones complejas en entornos distribuidos. Estas prácticas no solo responden a las necesidades actuales de la industria, sino que también marcan una tendencia hacia modelos más flexibles y adaptables.
+
+\textbf{}
+
+\textbf{}
+También, se muestra que la seguridad y las buenas prácticas de desarrollo son ejes indispensables en este ecosistema. OAuth 2.0 garantiza un esquema de autorización robusto, mientras que la metodología 12-Factor Application establece lineamientos claros para la creación de soluciones cloud-native sostenibles en el tiempo. En conjunto, estas tecnologías y enfoques configuran un marco integral que impulsa la innovación y asegura la calidad en la implementación de servicios en la nube.
+
+\textbf{}
+
+
+% BIBLIOGRAFÍA
+\section*{E-grafía}
+\begin{itemize}
+  \item Wikipedia. (s. f.). Kubernetes. En Wikipedia. https://es.wikipedia.org/wiki/Kubernetes 
+  
+  \item Atlassian. (s. f.). Arquitectura de microservicios. Atlassian. https://www.atlassian.com/es/microservices/microservices-architecture 
+  
+  \item Oracle. (s. f.). Microservicios para desarrolladores. Oracle Latinoamérica. https://www.oracle.com/latam/developer/microservices-developers/ 
+
+  \item AWS. (s. f.). ¿Qué es la orquestación de contenedores? AWS. https://aws.amazon.com/es/what-is/container-orchestration/
+
+ \item OAuth.net. (s. f.). OAuth 2.0. OAuth.net. https://oauth.net/2/
+ 
+  \item Wikipedia. (s. f.). Twelve-Factor App methodology. Wikipedia. https://en.wikipedia.org/wiki/Twelve-Factor_App_methodology
+
+\end{itemize}
+
+\end{document}
